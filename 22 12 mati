@@ -1,0 +1,218 @@
+  colfram\documentclass{article}
+\usepackage{tikz}
+
+\title{Problem niewymiernych punktów na ciekawych krzywych czyli m.in. problem baab}
+\author{Mateusz Jagoda , Jakub Jakubczyk}
+\date{}
+
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{tcolorbox}
+
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    \begin{large}
+    {\Large\scshape Konkurs  Uczniowskich Prac z Matematyki im. Pawła Domańskiego \par}
+    \end{large} 
+    \vspace{1.5cm}
+    {\Huge\bfseries Problem niewymierności \par}
+    \vspace{0.8cm}
+    \rule{0.7\textwidth}{0.5pt}
+    \vspace{1cm}
+    
+    {\LARGE Zadanie baab\par}
+    
+    \vfill
+    
+    {\Large
+    \textbf{Autorzy:}\par
+    \vspace{0.4cm}
+    Mateusz Jagoda \par
+    Jakub Jakubczyk\par
+    }
+    \vspace{1.5cm}
+    {\large
+    \textbf{Szkoła:}\par
+    ZSO im. Adama Mickiewicza \par
+    Kluczbork 
+    }
+    \vspace{1.5cm}
+    
+    \includegraphics[width=8cm]{LO_logo.png}
+    \vfill
+    {\large 2026\par}
+
+\end{titlepage}
+
+
+
+\section{Wstęp }
+
+W tej pracy zostanie omówione kilka ciekawych metod dowodzenia niewymierności, a nawet przestępności rozwiązań niektórych równań czy wyrażeń algebraicznych. Ponadto w pracy będzie wykorzystanych wiele sztuczek i twierdzeń m.in. tw. Gelfonda-Schneidera, funkcji W-Lambert czy nowości hipotezy Schanuela której dowód został opublikowany w grudniu 2026 roku,został utworzony z użyciem sztucznej inteligencji. Główną ideą, a także inspiracją do napisania tej pracy było wymyślone zadanie będące uogólnieniem pewnego znanego zadania z konstrukcji, często rozwiązywanie jako trening do wielu konkursów. Zadanie to dostało nazwę: zadanie baab że względu na swoją strukturę algebraiczną. Zadanie zostało wymyślone i udowodnione przed rozstrzygnięciem prawdziwości hipotezy Schanuela.
+
+\section{wazne pojecia}
+Wymienię tutaj kilka ważnych pojęć, twierdzeń oraz przyjętych oznaczeń.
+\begin{tcolorbox}[
+  title={Liczby algebraiczne},
+  colback=blue!10,          
+  colframe=blue,         
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Liczby algebraiczne będą zdefiniowane jako liczby zespolone będące pierwiastkami wielomianu unormowanego o współczynnikach wymiernych.
+\end{tcolorbox}
+\begin{tcolorbox}[
+  title={Twierdzenie Gelfonda-Schneidera},
+  colback=blue!10,          
+  colframe=blue,         
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Jeżeli $\alpha$ i $\beta$ są liczbami algebraicznych, $\beta $ nie należy do zbioru liczb wymiernych oraz $a\neq 0,1$, to wyrażenie $\alpha^{\beta} $ jest przestępne.
+\end{tcolorbox}
+\begin{tcolorbox}[
+  title={Tw. Lindemann-Weierstrass},
+  colback=blue!10,          
+  colframe=blue,         
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Niech $a_1,a_2,...,a_n$ to liczby algebraicznie będące niezależne liniowo w liczbach wymiernych. Wtedy liczby $e^{a_1},e^{a_2},...,e^{a_n}$ są również niezależne liniowo nad liczbami wymiernymi. 
+\end{tcolorbox}
+\begin{tcolorbox}[
+  title={ciało},
+  colback=blue!10,          
+  colframe=blue,         
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+W matematyce (a dokładniej w algebrze abstrakcyjnej) ciało to zbiór z dwoma działaniami (dodawaniem i mnożeniem), w którym można wykonywać wszystkie cztery podstawowe działania arytmetyczne: dodawanie, odejmowanie, mnożenie oraz dzielenie przez dowolny element różny od zera.
+Ciało musi również spełniać poniższe warunki:
+\newline łączność
+\newline przemienność
+\newline istnienie elementu neutralnego
+\newline istnienie elementu odwrotnego dla mnożenia i przeciwnego dla dodawania
+\end{tcolorbox}
+\begin{tcolorbox}[
+  title={Hipoteza Schanuel},
+  colback=blue!10,          
+e=blue,         
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Danych jest n liczb zespolonych $a_1,a_2,...,a_n$ liniowo niezależnych nad zbiorem liczb wymiernych. Wtedy rozszerzenie ciała $Q(a_1,a_2,...,a_n,e^{a_1},e^{a_2},...,e^{a_n}) $ ma stopień przestępności co najmniej n nad $Q$.
+\end{tcolorbox}
+\begin{tcolorbox}[
+  title={Funkcja W-Lamberta},
+  colback=blue!10,          
+  colframe=blue,         
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Jest to funkcja odwrotna do funkcji $y=xe^x$ czyli dla argumentu $xe^x $ wartością funkcji jest x. Funkcja oznaczana duża literą W.
+\newline 
+Przykład :
+\newline 
+$$W(2 e^2 )=2 $$
+\end{tcolorbox}
+\subsection{Jak używać funkcji W-Lamberta}
+Pomimo braku jawnego wzoru na wartość funkcji, można powiedzieć jednak o istnieniu rozwiązań a nawet o wymierności niekiedy. 
+Głównie w tej pracy będzie to używane do rozwiązywania równań postaci $$x^x=a>0~~oraz~~a^{bx}=cx+d~~;a>0$$
+W pierwszym równaniu  po obustronnym zlogarytmowaniu dane jest równanie $$ln~a=x\cdot ln~x=e^{ln~x}ln~x$$ Czyli można zastosować funkcję W-Lamberta z której wynika że $$x=e^{W(ln~a)}$$
+\newline Drugi typ jest ciekawszy pod względem przekształceń
+$$a^{bx}=cx+d~~ \Leftrightarrow~~1=c(x+\frac{d}{c})\cdot a^{-bx}$$
+Co można ponownie przekształcić do postaci :
+$$\frac{b}{c}=(bx+\frac{bd}{c})a^{-bx}~~\Leftrightarrow~~-\frac{b}{c}\cdot a^{\frac{-bd}{c}}=(-bx-\frac{bd}{c})a^{-bx}\cdot a^{\frac{-bd}{c}}$$ $$-\frac{b}{c}\cdot a^{\frac{-bd}{c}}=(-bx-\frac{bd}{c})a^{-bx-\frac{bd}{c}}~~\Leftrightarrow~~-\frac{b}{c}\cdot a^{\frac{-bd}{c}}\cdot ln~a=(ln~a)(-bx-\frac{bd}{c})e^{(ln~a)\cdot (-bx-\frac{bd}{c})}$$Czyli można zastosować funkcję W-Lamberta
+$$W(-\frac{b}{c}\cdot a^{\frac{-bd}{c}}\cdot ln~a)=(-bx-\frac{bd}{c})ln~a~~\Leftrightarrow~~x=-\frac{W(-\frac{b}{c}\cdot a^{\frac{-bd}{c}}\cdot ln~a)}{b\cdot ln~a}-\frac{d}{c}$$
+
+
+\section{Zadanie baab}
+{
+\subsection{Pierwowzór zadania } 
+{Jest to ciekawe zadanie łączące kreatywne myślenie nad potęgami i właściwościmi liczb pierwszych.
+\begin{tcolorbox}[
+  title={},
+  colback=green!10,      
+  colframe=green,        
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Udowodnić czy istnieją niewymierne liczby $\alpha$, $\beta$, że wyrażenie: $$\alpha^\beta$$ Jest liczbą wymierną? Jeżeli istnieją, to czy jest ich nieskończenie wiele?
+\end{tcolorbox}
+\subsection{rozwiązanie zadania}
+Naturalne może być zastosowanie logarytmów. Zatem korzystając z tożsamości $a^{log_ab}=b$ można spróbować skonstruować rozwiązanie. 
+$\sqrt2\notin Q$ zatem jeżeli $\alpha=\sqrt2=2^{\frac{1}{2}}$ to można $\beta=log_23^2=2log_23$. Starczy wykazać niewymierność $\beta$, załóżmy przeciwnie niech $\beta=\frac{m}{n}$, m,n to liczby całkowite względnie pierwsze. Wtedy z definicji logarytmu $$3^2=2^\beta=2^\frac{m}{n}$$ Po podniesieniu obustronnie do n-tej potęgi wyrażeń można otrzymać:
+$$3^{2n}=2^m$$Ale liczby są całkowite i wykładniki też czyli $2|3$ co jest sprzeczne, dla m,n nie równych 0.
+Zatem $$\alpha^\beta=2^{\frac{1}{2}\cdot 2log_23}=2^{log_23}=3$$
+
+Czyli rozwiązania istnieją można się zastanowić czy można te rozwiązania jakoś posortować. Przykładowym podziałem może :
+\newline -wartość wyrażenia $\alpha^\beta$
+\newline -inny typ konstrukcji (np. bez użycia logarytmów)
+\newline -stałą wartość $\alpha$ lub $\beta$ 
+\newline 
+\newline 
+Niech $\alpha^\beta=c\in Q^+$, $c=\frac{m}{n}$ m,n całkowite liczby względnie pierwsze wtedy ustalając liczbę pierwszą p niedzielącą mianownika i licznika liczby c przedstawionej w postaci nieskracalnej, liczba taka istnieje gdyż liczb pierwszych jest nieskończenie wiele,a dzielników pierwszych iloczynu mn tylko skończenie wiele. 
+Znanym faktem jest że pierwiastki stopnia większego niż 1, z liczby pierwszej są liczbami niewymiernymi. Zatem niech $\alpha=\sqrt[n]{p}$ n jest liczbą całkowitą dodatnią większą niż 1, wtedy można analogicznie jak wyżej podstawić $\beta=nlog_pc$. Zachodzi wtedy:$$\alpha^\beta=\sqrt[n]{p}^{nlog_pc}=p^{\frac{1}{n}\cdot n\cdot log_pc}=c$$ Niewymierność $\beta$ wynika z niewymierności $log_pc$ które jest równoważne nieistnieniu rozwiązania wymiernego równania $$p^x=p^\frac{w}{z}=\frac{m}{n}$$  Czyli po przemnożeniu przez n i podniesieniu do z-tej potęgi daje że p dzieli m, co jest sprzeczne z założeniem. Dowolność n implikuje że takich rozwiązań tego typu jest nieskończenie wiele.
+\newline 
+Analogicznie w trzecim przypadku można podstawić $\alpha=\sqrt[n]{p}$ wtedy można zastosować $\beta=n\cdot m\cdot log_pk$ dla k,m będących liczbami całkowitymi dodatnimi wtedy $$\alpha^\beta=p^{\frac{1}{n}\cdot n\cdot m \cdot log_pk}=(p^{log_pk})^m=k^m$$ co jest całkowite. 
+
+\newline
+Przypadek drugi jest wyjątkowo ciekawy gdyż można wskazać rozwiązanie bez użycia logarytmów i żadnej zaawansowanej teorii, ale jest niekonstruktywne. \newline 
+Niech $\sqrt{2}^{\sqrt{2}}$,  wtedy jeżeli jest to liczba wymierna to znalazłem szukaną parę, jeżeli jest to, liczbą niewymierną to $\alpha=\sqrt{2}^{\sqrt{2}}$ oraz $\beta=\sqrt2$ to 
+$$\alpha^\beta=2^{\frac{1}{2}\cdot \sqrt{2}\cdot \sqrt{2}}=2$$
+I również tak sprytnie można otrzymać nieskończenie wiele rozwiązań, niech x będzie liczbą wymierną dodatnią, 
+jeżeli $\sqrt{x}^\sqrt{2}$ jest wymierną liczbą to jest szukanym rozwiązaniem, jeżeli nie to podstawiając $\alpha=\sqrt{x}^{\sqrt{2}}$ oraz $\beta=\sqrt2$ można otrzymać ponownie:
+$$\alpha^\beta=x^{\frac{1}{2}\cdot \sqrt{2}\cdot \sqrt{2}}=x$$
+
+Zatem z każdej takiej pary co najmniej jedna liczba jest wymierna.
+\newline 
+Używając bardziej zaawansowanych twierdzeń można pokazać że zawsze z wyjątkami (x=0 oraz 1)niewymierna, a nawet przestępna jest ta pierwsza liczba postaci $\sqrt{x}^\sqrt{2}$. Wynika to bezpośrednio z tw. Gelfonda-Schneidera dla $\alpha=\sqrt{x}$ oraz $\beta=\sqrt{2}$ liczby spełniają założenia twierdzenia zatem wartość ta jest przestępna, czyli tym bardziej nie jest wymierna. 
+
+\subsection{zadanie baab}
+\begin{tcolorbox}[
+  title={},
+  colback=green!10,      
+  colframe=green,        
+  coltitle=white,         
+  fonttitle=\bfseries,    
+  boxrule=1pt,            
+  arc=3mm                 
+]
+Udowodnić czy istnieją niewymierne liczby $\alpha$, $\beta$, że wyrażenie: $$\alpha^\beta~~oraz ~~\beta^\alpha$$ Są  liczbami wymiernymi? Jeżeli istnieją, to czy jest ich nieskończenie wiele?
+\end{tcolorbox}
+Zadanie ma dość prostą treść i wydaje się początkowo dość prostą wariacją poprzedniego zadania, ale okazuje się niezwykle ciekawe i nietrywialne pod względem dowodu.
+\subsection{rozwiązanie zadania baab}
+
+
+} 
+\end{document}
+W matematyce (a dokładniej w algebrze abstrakcyjnej) ciało to zbiór z dwoma działaniami (dodawaniem i mnożeniem), w którym można wykonywać wszystkie cztery podstawowe działania arytmetyczne: dodawanie, odejmowanie, mnożenie oraz dzielenie przez dowolny element różny od zera.
