@@ -16,6 +16,8 @@
 \newcommand{\RAA}{\RRR \cap \AAA} % algebraiczne rzeczywiste
 \newcommand{\TTT}{\CCC \setminus \AAA} % przestępne
 \newcommand{\RTT}{\RRR \setminus \AAA} % przestępne rzeczywiste
+\newcommand{\AQQ}{\AAA \setminus \QQQ} % algebraiczne niewymierne
+\newcommand{\ARQ}{\RAA \setminus \QQQ} % algebraiczne niewymierne rzeczywiste
 
 \newtheorem{theorem1}{Zadanie}
 
@@ -47,12 +49,15 @@ $\exists\alpha\;\beta\notin\QQQ \colon \alpha^{\beta} \in \QQQ$
 
 \begin{proof}
 Załóżmy $\sqrt{2}^{\sqrt{2}} \in \QQQ$ wtedy $\square$,\\
-w przeciwnym wypadku
+w przeciwnym wypadku $\sqrt{2}^{\sqrt{2}} \in \ARQ$\\
 \begin{equation*}
 \left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}}
 = (\sqrt{2})^{\sqrt{2}\cdot\sqrt{2}}
-= 2 \in \RTT.
-\end{equation*}
+= 2 \in \QQQ
+\end{equation*}\\
+oraz oczywiście $\sqrt{2} \in \ARQ$\\
+A więc dając $\alpha = \sqrt{2}^{\sqrt{2}}$ i $\beta = \sqrt{2}$
+otrzymujemy $\alpha^{\beta} = 2$ co należy do $\QQQ$
 \end{proof}
 
 \end{document}
