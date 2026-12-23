@@ -2,12 +2,19 @@
 
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
+
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage[polish]{babel}
-\usepackage{amsthm}
+
 \usepackage{amsmath}
 \usepackage{amsfonts}
+\usepackage{amsthm}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
 
 \newcommand{\QQQ}{\mathbb{Q}} % wymierne
 \newcommand{\RRR}{\mathbb{R}} % rzeczywiste
@@ -19,7 +26,33 @@
 \newcommand{\AQQ}{\AAA \setminus \QQQ} % algebraiczne niewymierne
 \newcommand{\ARQ}{\RAA \setminus \QQQ} % algebraiczne niewymierne rzeczywiste
 
-\newtheorem{theorem1}{Zadanie}
+\theoremstyle{plain}
+\newtheorem{thm}{Twierdzenie}
+
+\theoremstyle{definition}
+\newtheorem{dfn}{Definicja}
+
+\tcbset{
+  box/.style={
+    enhanced,
+    breakable,
+    colback=black!5,
+    frame hidden,
+    boxrule=0pt,
+    borderline west={2pt}{0pt}{black!45},
+    arc=2mm,
+    left=4mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=10pt,
+    after skip=10pt
+  }
+}
+
+\tcolorboxenvironment{thm}{box}
+\tcolorboxenvironment{dfn}{box,colback=blue!16!gray!18}
+\tcolorboxenvironment{proof}{box,colback=red!25!gray!7}
 
 \begin{document}
 \begin{titlepage}
@@ -41,23 +74,90 @@
 	\vfill
 	{\large \today\par}
 \end{titlepage}
-
 \newpage
-\begin{theorem1}
-$\exists\alpha\;\beta\notin\QQQ \colon \alpha^{\beta} \in \QQQ$
-\end{theorem1}
 
-\begin{proof}
-Załóżmy $\sqrt{2}^{\sqrt{2}} \in \QQQ$ wtedy $\square$,\\
-w przeciwnym wypadku $\sqrt{2}^{\sqrt{2}} \in \ARQ$\\
-\begin{equation*}
-\left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}}
-= (\sqrt{2})^{\sqrt{2}\cdot\sqrt{2}}
-= 2 \in \QQQ
-\end{equation*}\\
-oraz oczywiście $\sqrt{2} \in \ARQ$\\
-A więc dając $\alpha = \sqrt{2}^{\sqrt{2}}$ i $\beta = \sqrt{2}$
-otrzymujemy $\alpha^{\beta} = 2$ co należy do $\QQQ$
-\end{proof}
+\section{Wstęp}
+W tej pracy zostanie omówione kilka ciekawych metod dowodzenia niewymierności,
+a nawet przestępności rozwiązań niektórych równań czy wyrażeń algebraicznych.
+Ponadto w pracy będzie wykorzystanych wiele sztuczek i twierdzeń m.in. tw. Gelfonda-Schneidera,
+funkcji W-Lamberta czy hipotezy (twierdzenia) Schanuela której dowód został opublikowany w grudniu 2026 roku
+przez OpenAI. Główną ideą, a także inspiracją do napisania tej pracy było wymyślone przez autorów tej pracy
+zadanie będące uogólnieniem pewnego znanego zadania z teorii liczb. Zadanie to zostało przez autorów nazwane
+\textbf{zadaniem Baab}. Zostaną także w tej pracy ukazane zastosowania prawdziwości hipotezy Schanuela.
 
+\section{Definicje i Twierdzenia}
+
+\begin{dfn}[Ciało]
+Ciałem $K$ nazywamy strukturę algebraiczną $(R, +, \cdot, 0, 1)$ z niepustym zbiorem $R$, oraz działaniami + i $\cdot$
+nazywanymi odpowiednio dodawaniem i odejmowaniem, która ma następujące właściwości:
+\begin{enumerate}
+	\item oba działania są łączne, przemienne i mają elementy neutralne;
+	\item każdy element ma swój element odwrotny względem dodawania,\\
+	a każdy element niezerowy ma także element odwrotny względem mnożenia;
+	\item mnożenie jest rozdzielne względem dodawania tj.\\
+	$\forall a, b, c \in R\colon \; a\cdot (b+c) = (a\cdot b) + (a\cdot c)$
+\end{enumerate}
+Definicja ta jest równoważna do definicji ciał jako przemiennych pierścieni z dzieleniem.\\
+
+Ciało $L$ nazywamy rozszerzeniem ciała $K$ wtedy gdy $K \subseteq L$,
+oraz wyniki operacji $K$ zawierają się w $L$, oznaczane jest to jako $L/K$ (czytane jako $L$ nad $K$).
+\end{dfn}
+
+\begin{dfn}[Algebraiczność lub przestępność elementu]
+Dajmy rozszerzenie ciała $L/K$.\\ Element $x \in L$ nazywamy elementem algebraicznym
+nad $K$ wtedy i tylko wtedy,\\ gdy istnieje niezerowy wielomian
+o współczynnikach z ciała $K$,\\ którego pierwiastkiem jest $x$.\\
+
+Element niebędący algebraicznym nad $K$ nazywamy elementem przestępnym nad $K$ w ciele $L$.
+\end{dfn}
+
+\begin{dfn}[Rozszerzenie algebraiczne ciała]
+Rozszerzenie $L/K$ nazywamy algebraicznym wtedy,
+gdy każdy element $x \in L$ jest algebraiczny nad $K$.
+\end{dfn}
+
+\begin{dfn}[Domknięcie algebraiczne ciała]
+Domknięciem algebraicznym ciała $K$ nazywamy takie ciało $L$ zawierające $K$ które:
+\begin{enumerate}
+	\item jest algebraicznym rozszerzeniem $K$,
+	\item jest algebraicznie domknięte, to jest każdy niestały wielomian $f(x)$
+	o współczynnikach w $L$, ma w $L$ pierwiastek.
+\end{enumerate}
+\end{dfn}
+
+\begin{dfn}[Ciało zespolonych liczb algebraicznych]
+Przez $\AAA$ oznaczamy domknięcie algebraiczne
+ciała $\mathbb{Q}$ w $\mathbb{C}$.
+\end{dfn}
+
+\begin{dfn}[Niezależność liniowa]
+Wektory $\nu_1,\ldots,\nu_n \in V$ nazywamy liniowo niezależnymi nad ciałem K, wtedy i tylko wtedy gdy:
+\[
+    \forall c_1,\ldots,c_n \in K\colon \quad c_1\nu_1 + \ldots + c_n\nu_n = 0 \ \implies\ c_1 = \ldots = c_n = 0
+\]
+Przestrzenią wektorową $V$ nad ciałem $K$ nazywamy niepusty zbiór którego elementy (wektory)
+mogą być dodawane do siebie, oraz mnożone przez elementy $K$.
+\end{dfn}
+
+\begin{dfn}[Niezależność algebraiczna]
+Podzbiór $S$ ciała $L$ nazywamy algebraicznie niezależnym nad podciałem $K$ wtedy
+gdy nie istnieje niezerowy wielomian $f$ o współczynnikach w $K$, taki że $f(s_1,\ldots,s_n) = 0$,\\
+gdzie $s_1,\ldots,s_n$ to dowolny podzbiór elementów $S$.
+\end{dfn}
+
+\begin{dfn}[Baza i stopień przestępności]
+Bazą przestępności rozszerzenia ciała $L/K$
+nazywamy największy podzbiór $L$ algebraicznie niezależny nad $K$.\\
+
+Wszystkie bazy przestępności danego rozszerzenia ciała mają taką samą kardynalność, nazywaną także
+\textbf{stopniem przestępności} tego rozszerzenia. Co będzie oznaczane dalej jako $tr.deg_{K}(L)$.\\
+Rozszerzenie nazywamy rozszerzeniem przestępnym gdy jego stopień przestępności jest niezerowy.
+\end{dfn}
+
+\begin{thm}[Schanuela]
+Dla każdego zbioru liczb  ${z_1,\ldots,z_n} \in \CCC$\\ liniowo niezależnych nad $\QQQ$:
+\[
+    tr.deg_{\QQQ}\left[\QQQ(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\right] \geq n
+\]
+\end{thm}
 \end{document}
