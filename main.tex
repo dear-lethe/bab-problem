@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+\newcommand{\QQQ}{\mathbb{Q}} % wymierne
+\newcommand{\RRR}{\mathbb{R}} % rzeczywiste
+\newcommand{\CCC}{\mathbb{C}} % zespolone
+\newcommand{\AAA}{\overline \QQQ} % algebraiczne
+\newcommand{\RAA}{\RRR \cap \AAA} % algebraiczne rzeczywiste
+\newcommand{\TTT}{\CCC \setminus \AAA} % przestępne
+\newcommand{\RTT}{\RRR \setminus \AAA} % przestępne rzeczywiste
+
+\newtheorem{theorem1}{Zadanie}
+
+\begin{document}
+\begin{titlepage}
+	\centering
+	{\Large \textsc{Konkurs Prac Uczniowskich Im. Pawła Domańskiego}\par}
+	\vspace{3cm}
+	{\Huge\bfseries Problem niewymierności\par}
+	\vspace{1cm}
+	\rule{\textwidth}{2pt}\par
+	\vspace{1cm}
+	{\LARGE Zadanie Baab\par}
+	\vspace{2cm}
+	{\Large\textbf{Autorzy:}\itshape\\ Mateusz Jagoda\\Jakub Jakubczyk\par}
+	\vspace{2cm}
+	{\large\textbf{Szkoła:}\\ ZSO im. Adama Mickiewicza\\ w Kluczborku\par}
+	\vfill
+	\vspace{0.8cm}
+	\includegraphics[width=8cm]{logo.png}\par
+	\vfill
+	{\large \today\par}
+\end{titlepage}
+
+\newpage
+\begin{theorem1}
+$\exists\alpha\;\beta\notin\QQQ \colon \alpha^{\beta} \in \QQQ$
+\end{theorem1}
+
+\begin{proof}
+Załóżmy $\sqrt{2}^{\sqrt{2}} \in \QQQ$ wtedy $\square$,\\
+w przeciwnym wypadku
+\begin{equation*}
+\left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}}
+= (\sqrt{2})^{\sqrt{2}\cdot\sqrt{2}}
+= 2 \in \RTT.
+\end{equation*}
+\end{proof}
+
+\end{document}
